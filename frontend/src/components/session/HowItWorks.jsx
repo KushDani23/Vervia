@@ -35,7 +35,7 @@ export default function HowItWorks() {
       <div className="max-w-7xl mx-auto px-6 lg:px-8">
         
         <div className="text-center mb-8">
-          <h2 className="text-3xl md:text-4xl font-[800] text-[#0F172A] tracking-tight mb-3">How PrepNova Works</h2>
+          <h2 className="text-3xl md:text-4xl font-[800] text-[#0F172A] tracking-tight mb-3">How Vervia Works</h2>
           <p className="text-base md:text-lg text-[#64748B]">Complete your AI interview in four simple steps</p>
         </div>
 

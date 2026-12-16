@@ -75,7 +75,7 @@ app.get("/health", ensureDatabaseConnection, (req, res) => {
   const isDbConnected = mongoose.connection.readyState === 1;
   res.status(isDbConnected ? 200 : 503).json({
     status: isDbConnected ? "ok" : "degraded",
-    service: "prepnova-express-backend",
+    service: "Vervia-express-backend",
     database: isDbConnected ? "connected" : "disconnected",
     timestamp: new Date().toISOString()
   });

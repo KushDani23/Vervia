@@ -27,9 +27,9 @@ class TestChromaDurabilityAndSecurity(unittest.TestCase):
 
     def test_all_three_collections_present(self):
         """1. Verify all three distinct collections are maintained."""
-        self.assertEqual(self.store.resume_collection.name, "prepnova_resumes")
-        self.assertEqual(self.store.jd_collection.name, "prepnova_jds")
-        self.assertEqual(self.store.role_collection.name, "prepnova_role_kb")
+        self.assertEqual(self.store.resume_collection.name, "Vervia_resumes")
+        self.assertEqual(self.store.jd_collection.name, "Vervia_jds")
+        self.assertEqual(self.store.role_collection.name, "Vervia_role_kb")
 
     def test_resume_and_jd_indexing_and_isolation(self):
         """2. Verify resume and JD indexing, 384-d vector embeddings, and strict tenant isolation."""

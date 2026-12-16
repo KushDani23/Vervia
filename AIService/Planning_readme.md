@@ -1,6 +1,6 @@
- # PrepNova AI Service
+ # Vervia AI Service
 
-The **PrepNova AI Service** is a FastAPI-based microservice for the AI and RAG layer of **PrepNova — RAG-based Adaptive Mock Interview Platform**.
+The **Vervia AI Service** is a FastAPI-based microservice for the AI and RAG layer of **Vervia — RAG-based Adaptive Mock Interview Platform**.
 
 The service currently handles:
 
@@ -44,7 +44,7 @@ The remaining phases will build the role knowledge base, role validation, contex
 
 ## Overview
 
-PrepNova supports personalized mock interviews using different combinations of:
+Vervia supports personalized mock interviews using different combinations of:
 
 - Candidate Resume
 - Job Description
@@ -275,7 +275,7 @@ flowchart TD
 
     NODE["Node / Express Backend"]
 
-    AI["PrepNova AI Service<br/>FastAPI"]
+    AI["Vervia AI Service<br/>FastAPI"]
 
     RESUME["Resume PDF"]
     JDPDF["JD PDF"]
@@ -388,7 +388,7 @@ AIService/
 
 # RAG and Vector Similarity Strategy
 
-Vector similarity is **not used for every operation** in PrepNova.
+Vector similarity is **not used for every operation** in Vervia.
 
 The main rule is:
 
@@ -443,7 +443,7 @@ For explicit skill matching, deterministic matching can also be used. For exampl
 
 # Interview Context Modes
 
-PrepNova supports the following logical input combinations.
+Vervia supports the following logical input combinations.
 
 | # | Resume | JD | Role | Context |
 |---|---|---|---|---|

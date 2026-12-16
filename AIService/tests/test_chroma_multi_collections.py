@@ -22,15 +22,15 @@ class TestChromaMultiCollections(unittest.TestCase):
             pass
 
     def test_three_collections_initialized(self):
-        """Verifies that prepnova_resumes, prepnova_jds, and prepnova_role_kb are all instantiated."""
+        """Verifies that Vervia_resumes, Vervia_jds, and Vervia_role_kb are all instantiated."""
         self.assertIsNotNone(self.store.resume_collection)
         self.assertIsNotNone(self.store.jd_collection)
         self.assertIsNotNone(self.store.role_collection)
-        self.assertEqual(self.store.resume_collection.name, "prepnova_resumes")
-        self.assertEqual(self.store.jd_collection.name, "prepnova_jds")
-        self.assertEqual(self.store.role_collection.name, "prepnova_role_kb")
+        self.assertEqual(self.store.resume_collection.name, "Vervia_resumes")
+        self.assertEqual(self.store.jd_collection.name, "Vervia_jds")
+        self.assertEqual(self.store.role_collection.name, "Vervia_role_kb")
         # Legacy backward-compatibility alias
-        self.assertEqual(self.store.collection.name, "prepnova_resumes")
+        self.assertEqual(self.store.collection.name, "Vervia_resumes")
 
     def test_has_document_check(self):
         """Verifies accurate existence check without relying on similarity search."""
@@ -96,7 +96,7 @@ class TestChromaMultiCollections(unittest.TestCase):
         self.assertEqual(self.store.resume_collection.count(), 1)
 
     def test_search_routing_by_prefix(self):
-        """Verifies that search routes to prepnova_jds for jd_ prefix and prepnova_resumes otherwise."""
+        """Verifies that search routes to Vervia_jds for jd_ prefix and Vervia_resumes otherwise."""
         user_id = "user_router_test"
         jd_id = "jd_999"
         res_id = "resume_999"

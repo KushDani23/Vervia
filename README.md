@@ -1,8 +1,8 @@
-# PrepNova
+# Vervia
 
-PrepNova is an enterprise-grade, AI-powered mock interview simulator and technical preparation workspace featuring a Node.js/Express backend, MongoDB persistence, a Python FastAPI AI extraction & LangGraph microservice, and a responsive React frontend styled with modern SaaS design tokens.
+Vervia is an enterprise-grade, AI-powered mock interview simulator and technical preparation workspace featuring a Node.js/Express backend, MongoDB persistence, a Python FastAPI AI extraction & LangGraph microservice, and a responsive React frontend styled with modern SaaS design tokens.
 
-PrepNova supports both **Complete Comprehensive Mock Interviews** (covering behavioral, project ownership, core skills, technical concepts, workplace scenarios, and HR) and **Section-Based Interview Practice** (hyper-targeted preparation across 17 curated technical categories and custom candidate-defined topics).
+Vervia supports both **Complete Comprehensive Mock Interviews** (covering behavioral, project ownership, core skills, technical concepts, workplace scenarios, and HR) and **Section-Based Interview Practice** (hyper-targeted preparation across 17 curated technical categories and custom candidate-defined topics).
 
 ---
 
@@ -11,7 +11,7 @@ PrepNova supports both **Complete Comprehensive Mock Interviews** (covering beha
 | Component | Status | Operational Port / Service | Verification |
 | :--- | :--- | :--- | :--- |
 | **Authentication & Authz** | **PRODUCTION-READY** | `http://localhost:5000/api/auth` | OAuth 2.0 PKCE (`S256`), OIDC Nonce, JWT, User Deletion Invalidation, Logout Revocation, Role Guards |
-| **Database Persistence** | **REAL / CONNECTED** | `mongodb://127.0.0.1:27017/prepnova` | Mongoose `User`, `InterviewSession`, `Resume`, `JobDescription` models |
+| **Database Persistence** | **REAL / CONNECTED** | `mongodb://127.0.0.1:27017/Vervia` | Mongoose `User`, `InterviewSession`, `Resume`, `JobDescription` models |
 | **Node.js Interview Engine** | **REAL / CONNECTED** | `http://localhost:5000/api/interview` | Blueprint planning, section batch generation, runtime follow-ups, and post-session batch evaluation |
 | **FastAPI AI Microservice** | **REAL / CONNECTED** | `http://127.0.0.1:8000` | LangGraph workflow, Groq LLM, ChromaDB vector store, PyMuPDF / OCR document extraction |
 | **Section-Based Practice** | **PRODUCTION-READY** | `http://127.0.0.1:5173/customize` | 17-category library, custom topics, smart recommender, scenario outage generation, section-wise scorecards |
@@ -21,7 +21,7 @@ PrepNova supports both **Complete Comprehensive Mock Interviews** (covering beha
 
 ## Current Implementation Audit
 
-The following table documents the audited status of every feature in the PrepNova repository:
+The following table documents the audited status of every feature in the Vervia repository:
 
 | Feature | Status | Real / Mock / Partial | Frontend Connected | Backend Connected | Database | AI Integration | Code Evidence |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
@@ -50,7 +50,7 @@ The following table documents the audited status of every feature in the PrepNov
 
 ## Section-Based Interview Practice
 
-PrepNova's Section-Based Interview Practice allows candidates to prepare for specific technical topics and realistic workplace challenges without running through a full 7-section interview.
+Vervia's Section-Based Interview Practice allows candidates to prepare for specific technical topics and realistic workplace challenges without running through a full 7-section interview.
 
 ```mermaid
 flowchart LR
@@ -184,7 +184,7 @@ practiceMode, selectedSections, sectionWiseEvaluations)]
 ## OAuth / OpenID Connect Authentication
 
 ### Overview
-PrepNova features a complete, enterprise-grade, production-ready OAuth 2.0 and OpenID Connect (OIDC) authentication architecture. It supports Google Sign-In with mandatory **PKCE (`S256`)**, cryptographically secure single-use **State** validation, and OIDC **Nonce** verification against Google's public JWKS certificates (`RS256`).
+Vervia features a complete, enterprise-grade, production-ready OAuth 2.0 and OpenID Connect (OIDC) authentication architecture. It supports Google Sign-In with mandatory **PKCE (`S256`)**, cryptographically secure single-use **State** validation, and OIDC **Nonce** verification against Google's public JWKS certificates (`RS256`).
 
 ### Authentication Flow Diagram
 
@@ -192,7 +192,7 @@ PrepNova features a complete, enterprise-grade, production-ready OAuth 2.0 and O
 sequenceDiagram
     participant U as User
     participant F as Frontend (Port 5173)
-    participant B as PrepNova Backend (Port 5000)
+    participant B as Vervia Backend (Port 5000)
     participant O as OAuth Provider (Google)
     participant DB as MongoDB (User Collection)
 
@@ -210,7 +210,7 @@ sequenceDiagram
     B->>B: Verify ID token signature (JWKS RS256), iss, aud, exp, nonce
     B->>DB: Find existing OAuth identity / Link verified email / Create user
     DB-->>B: Return resolved MongoDB User
-    B->>B: Generate PrepNova JWT + short-lived single-use handoff ticket
+    B->>B: Generate Vervia JWT + short-lived single-use handoff ticket
     B-->>F: 302 Redirect /login?oauth_ticket=pnt_...
     F->>B: POST /api/auth/oauth/exchange { ticket }
     B->>B: Validate & burn ticket (single-use)
@@ -317,7 +317,7 @@ python -m unittest discover -s tests -p "test_*.py" -v
 - AI service tests: **30 tests passed**.
 - Frontend: production build succeeds; a browser UI test runner is not configured.
 - Topic-only interview coverage verifies selected standard/custom topic validation and blueprint scoping; the API persistence integration test requires MongoDB.
-- Full backend integration tests run with `npm test` from `backend` and require MongoDB at `mongodb://127.0.0.1:27017/prepnova_test`.
+- Full backend integration tests run with `npm test` from `backend` and require MongoDB at `mongodb://127.0.0.1:27017/Vervia_test`.
 
 ---
 

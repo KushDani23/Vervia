@@ -1,7 +1,7 @@
 process.env.NODE_ENV = "test";
 process.env.JWT_SECRET = "test_jwt_secret_key_1234567890";
 process.env.JWT_EXPIRES_IN = "1h";
-process.env.MONGO_URI = "mongodb://127.0.0.1:27017/prepnova_test";
+process.env.MONGO_URI = "mongodb://127.0.0.1:27017/Vervia_test";
 
 const { describe, it, before, after } = require("node:test");
 const assert = require("node:assert");
@@ -76,7 +76,7 @@ describe("Comprehensive Edge-Case & 7-Combination Backend Integration Tests", ()
       });
     });
 
-    await User.deleteMany({ email: /@edgecasetest\.prepnova\.com$/i });
+    await User.deleteMany({ email: /@edgecasetest\.Vervia\.com$/i });
     await InterviewSession.deleteMany({ userId: { $in: [user1Id, user2Id] } });
 
     // Register User 1
@@ -84,7 +84,7 @@ describe("Comprehensive Edge-Case & 7-Combination Backend Integration Tests", ()
       method: "POST",
       body: {
         name: "Edge Case User One",
-        email: "user1@edgecasetest.prepnova.com",
+        email: "user1@edgecasetest.Vervia.com",
         password: "StrongPassword123!"
       }
     });
@@ -96,7 +96,7 @@ describe("Comprehensive Edge-Case & 7-Combination Backend Integration Tests", ()
       method: "POST",
       body: {
         name: "Edge Case User Two",
-        email: "user2@edgecasetest.prepnova.com",
+        email: "user2@edgecasetest.Vervia.com",
         password: "StrongPassword123!"
       }
     });

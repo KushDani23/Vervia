@@ -38,10 +38,10 @@ export default function VoiceInterview() {
 
   // Retrieve user choices from route state or localStorage
   const stateData = location.state || {};
-  const role = stateData.targetRole || localStorage.getItem('prepnova_role') || 'Frontend Developer';
-  const difficulty = stateData.difficulty || localStorage.getItem('prepnova_difficulty') || 'Medium';
+  const role = stateData.targetRole || localStorage.getItem('Vervia_role') || 'Frontend Developer';
+  const difficulty = stateData.difficulty || localStorage.getItem('Vervia_difficulty') || 'Medium';
   const focusSkills = useMemo(() => {
-    return stateData.focusSkills || JSON.parse(localStorage.getItem('prepnova_focus_areas') || '["React", "JavaScript", "System Design"]');
+    return stateData.focusSkills || JSON.parse(localStorage.getItem('Vervia_focus_areas') || '["React", "JavaScript", "System Design"]');
   }, [stateData.focusSkills]);
   const candidateName = user?.name || 'Varunee';
 
@@ -573,7 +573,7 @@ export default function VoiceInterview() {
                 <div className="flex flex-col items-center justify-center">
                   <Sparkles className="w-8 h-8 text-blue-400 mb-1" />
                   <span className="text-[11px] font-semibold text-slate-300">
-                    PrepNova AI
+                    Vervia AI
                   </span>
                 </div>
               )}

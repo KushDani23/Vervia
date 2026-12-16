@@ -38,24 +38,24 @@ export default function ReviewInterviewPage() {
   const [selectedClarificationRole, setSelectedClarificationRole] = useState(null);
 
   // Retrieve configured state
-  const mode = location.state?.mode || localStorage.getItem('prepnova_session_mode') || null;
+  const mode = location.state?.mode || localStorage.getItem('Vervia_session_mode') || null;
   const roleRequiredModes = ['role', 'resume_role', 'role_jd', 'resume_jd_role'];
   const isRoleMode = roleRequiredModes.includes(mode);
-  const initialRole = isRoleMode ? (location.state?.role || localStorage.getItem('prepnova_role') || '') : '';
-  const difficulty = location.state?.difficulty || localStorage.getItem('prepnova_difficulty') || 'intermediate';
-  const questionCount = location.state?.questionCount || localStorage.getItem('prepnova_question_count') || '6';
-  const interviewMode = location.state?.interviewMode || localStorage.getItem('prepnova_mode') || 'Text';
-  const selectedSkills = location.state?.selectedSkills || JSON.parse(localStorage.getItem('prepnova_skills') || '[]');
-  const practiceMode = location.state?.practiceMode || localStorage.getItem('prepnova_practice_mode') || 'complete';
-  const selectedSections = location.state?.selectedSections || JSON.parse(localStorage.getItem('prepnova_selected_sections') || '[]');
+  const initialRole = isRoleMode ? (location.state?.role || localStorage.getItem('Vervia_role') || '') : '';
+  const difficulty = location.state?.difficulty || localStorage.getItem('Vervia_difficulty') || 'intermediate';
+  const questionCount = location.state?.questionCount || localStorage.getItem('Vervia_question_count') || '6';
+  const interviewMode = location.state?.interviewMode || localStorage.getItem('Vervia_mode') || 'Text';
+  const selectedSkills = location.state?.selectedSkills || JSON.parse(localStorage.getItem('Vervia_skills') || '[]');
+  const practiceMode = location.state?.practiceMode || localStorage.getItem('Vervia_practice_mode') || 'complete';
+  const selectedSections = location.state?.selectedSections || JSON.parse(localStorage.getItem('Vervia_selected_sections') || '[]');
 
   const resumePermittedModes = ['resume', 'resume_jd', 'resume_role', 'resume_jd_role'];
   const jdPermittedModes = ['jd', 'resume_jd', 'role_jd', 'resume_jd_role'];
   const resumeId = resumePermittedModes.includes(mode)
-    ? (location.state?.resumeId || localStorage.getItem('prepnova_resume_id') || null)
+    ? (location.state?.resumeId || localStorage.getItem('Vervia_resume_id') || null)
     : null;
   const jdId = jdPermittedModes.includes(mode)
-    ? (location.state?.jdId || localStorage.getItem('prepnova_jd_id') || null)
+    ? (location.state?.jdId || localStorage.getItem('Vervia_jd_id') || null)
     : null;
 
   // Active target role (allowing candidate to override if clarification was prompted)
@@ -99,7 +99,7 @@ export default function ReviewInterviewPage() {
     const roleToUse = effectiveRole || (isRoleMode ? initialRole : (initialRole || undefined));
 
     try {
-      const token = localStorage.getItem('prepNova_token');
+      const token = localStorage.getItem('Vervia_token');
       const response = await fetch('http://localhost:5000/api/interview/start', {
         method: 'POST',
         headers: {
@@ -124,7 +124,7 @@ export default function ReviewInterviewPage() {
       if (response.ok) {
         const data = await response.json();
         if (data.sessionId) {
-          localStorage.setItem('prepnova_session_id', data.sessionId);
+          localStorage.setItem('Vervia_session_id', data.sessionId);
         }
         navigate(`/interview/${data.sessionId || 'session'}`, {
           state: {
@@ -299,7 +299,7 @@ export default function ReviewInterviewPage() {
               <div className="p-4 rounded-xl bg-emerald-50/60 dark:bg-emerald-950/20 border border-emerald-200/80 dark:border-emerald-900/40">
                 <span className="text-[11px] font-bold text-emerald-700 dark:text-emerald-400 uppercase tracking-wider block">Connected Resume</span>
                 <span className="text-sm font-bold text-slate-900 dark:text-slate-100 mt-1 block truncate">
-                  {location.state?.resumeDoc?.name || localStorage.getItem('prepnova_resume_name') || 'Saved Resume'}
+                  {location.state?.resumeDoc?.name || localStorage.getItem('Vervia_resume_name') || 'Saved Resume'}
                 </span>
               </div>
             )}

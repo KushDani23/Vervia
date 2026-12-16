@@ -22,12 +22,12 @@ export default function InterviewResults() {
   const location = useLocation();
 
   const stateData = location.state || {};
-  const role = stateData.role || localStorage.getItem('prepnova_role') || 'Frontend Developer';
-  const difficulty = stateData.difficulty || localStorage.getItem('prepnova_difficulty') || 'Medium';
+  const role = stateData.role || localStorage.getItem('Vervia_role') || 'Frontend Developer';
+  const difficulty = stateData.difficulty || localStorage.getItem('Vervia_difficulty') || 'Medium';
   const format = stateData.format || 'Voice';
   const totalQuestions = stateData.totalQuestions || 6;
   const rawAnswers = stateData.answers || {};
-  const practiceMode = stateData.practiceMode || localStorage.getItem('prepnova_practice_mode') || 'complete';
+  const practiceMode = stateData.practiceMode || localStorage.getItem('Vervia_practice_mode') || 'complete';
   const selectedSections = stateData.selectedSections || [];
   const sectionWiseEvaluations = stateData.sectionWiseEvaluations || null;
 
@@ -81,7 +81,7 @@ export default function InterviewResults() {
     const url = URL.createObjectURL(blob);
     const link = document.createElement('a');
     link.href = url;
-    link.download = `prepnova_${role.toLowerCase().replace(/\s+/g, '_')}_interview_report.json`;
+    link.download = `Vervia_${role.toLowerCase().replace(/\s+/g, '_')}_interview_report.json`;
     document.body.appendChild(link);
     link.click();
     document.body.removeChild(link);

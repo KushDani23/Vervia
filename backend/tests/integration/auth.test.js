@@ -1,7 +1,7 @@
 process.env.NODE_ENV = "test";
 process.env.JWT_SECRET = "test_jwt_secret_key_1234567890";
 process.env.JWT_EXPIRES_IN = "1h";
-process.env.MONGO_URI = "mongodb://127.0.0.1:27017/prepnova_test";
+process.env.MONGO_URI = "mongodb://127.0.0.1:27017/Vervia_test";
 
 const { describe, it, before, after } = require("node:test");
 const assert = require("node:assert");

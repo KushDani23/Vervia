@@ -849,7 +849,7 @@ def generate_question_node(state: QuestionState) -> Dict[str, Any]:
             + "\n".join(previous_questions)
         )
 
-    system_prompt = f"""You are PrepNova's senior technical interviewer conducting a realistic, adaptive mock interview.
+    system_prompt = f"""You are Vervia's senior technical interviewer conducting a realistic, adaptive mock interview.
 Your goal is to generate exactly ONE targeted, natural-sounding, non-repeating interview question.
 
 INTERVIEW BENCHMARK SPECIFICATION FOR TURN #{turn_num}:
@@ -1036,7 +1036,7 @@ def evaluate_answer_node(state: EvaluationState) -> Dict[str, Any]:
 
     llm = LLMClient().get_llm()
 
-    system_prompt = """You are PrepNova's strict, fair technical interviewer evaluating a candidate's answer.
+    system_prompt = """You are Vervia's strict, fair technical interviewer evaluating a candidate's answer.
 Evaluate the answer across the 5-part rubric (0 to 10 scale each):
 1. relevance (Does the answer address the question asked?)
 2. correctness (Is the technical information accurate?)
@@ -2362,7 +2362,7 @@ def generate_section_batch(request: SectionBatchRequest) -> SectionBatchResponse
         specialized_rule = scenario_instructions or custom_instructions or ""
 
         system_prompt = (
-            f"You are PrepNova's senior technical interviewer. Generate an ordered batch of exactly {planned_count} "
+            f"You are Vervia's senior technical interviewer. Generate an ordered batch of exactly {planned_count} "
             f"primary interview questions for the section '{section_id}'.\n"
             f"Target Role: {role}\n"
             f"Target Difficulty: {difficulty}\n"
@@ -2546,7 +2546,7 @@ def decide_runtime_follow_up(request: FollowUpDecisionRequest) -> FollowUpDecisi
     try:
         llm = LLMClient().get_llm()
         system_prompt = (
-            "You are PrepNova's senior technical interviewer deciding whether to ask a targeted follow-up question.\n"
+            "You are Vervia's senior technical interviewer deciding whether to ask a targeted follow-up question.\n"
             "RULES:\n"
             "1. ONLY follow up if the candidate mentioned a specific technical claim, architecture choice, or tool that warrants deeper probing (e.g. asking why they chose Redis over Memcached, or how they mitigated race conditions).\n"
             "2. If the answer adequately answered the question or has nothing specific to probe, do NOT follow up. Set action to 'NEXT_PRIMARY'.\n"
@@ -2855,7 +2855,7 @@ def evaluate_full_session(request: EvaluateSessionRequest) -> SessionEvaluationR
         )
     formatted_transcript = "\n\n".join(transcript_lines)
 
-    system_prompt = f"""You are PrepNova's Principal Technical Interview Evaluator.
+    system_prompt = f"""You are Vervia's Principal Technical Interview Evaluator.
 You are evaluating a complete, finished interview session for a candidate applying for: {role} (Level: {difficulty}).
 Candidate's full transcript is provided below.
 

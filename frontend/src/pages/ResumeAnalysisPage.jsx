@@ -239,7 +239,7 @@ export default function ResumeAnalysisPage() {
   // Resume Data State (initializes from active resume if available)
   const [resumeData, setResumeData] = useState(() => {
     try {
-      const activeDoc = localStorage.getItem('prepnova_resume_doc');
+      const activeDoc = localStorage.getItem('Vervia_resume_doc');
       if (activeDoc) {
         const doc = JSON.parse(activeDoc);
         const sizeStr = typeof doc.fileSize === 'number'
@@ -258,7 +258,7 @@ export default function ResumeAnalysisPage() {
           parsedData: parsed
         };
       }
-      const saved = localStorage.getItem('prepnova_uploaded_resume');
+      const saved = localStorage.getItem('Vervia_uploaded_resume');
       if (saved) {
         const parsedSaved = JSON.parse(saved);
         if (parsedSaved.parsedData) return parsedSaved;
@@ -288,10 +288,10 @@ export default function ResumeAnalysisPage() {
             parsedData: parsedContent
           };
           setResumeData(parsed);
-          localStorage.setItem('prepnova_resume_id', latest.documentId);
-          localStorage.setItem('prepnova_resume_doc', JSON.stringify(latest));
-          localStorage.setItem('prepnova_resume_name', latest.originalFilename);
-          localStorage.setItem('prepnova_uploaded_resume', JSON.stringify(parsed));
+          localStorage.setItem('Vervia_resume_id', latest.documentId);
+          localStorage.setItem('Vervia_resume_doc', JSON.stringify(latest));
+          localStorage.setItem('Vervia_resume_name', latest.originalFilename);
+          localStorage.setItem('Vervia_uploaded_resume', JSON.stringify(parsed));
         }
       } catch (err) { /* silent fallback */ }
     };
@@ -347,11 +347,11 @@ export default function ResumeAnalysisPage() {
         parsedData: parsedContent
       };
       setResumeData(parsedResume);
-      localStorage.setItem('prepnova_uploaded_resume', JSON.stringify(parsedResume));
+      localStorage.setItem('Vervia_uploaded_resume', JSON.stringify(parsedResume));
       if (doc.documentId) {
-        localStorage.setItem('prepnova_resume_id', doc.documentId);
-        localStorage.setItem('prepnova_resume_doc', JSON.stringify(doc));
-        localStorage.setItem('prepnova_resume_name', file.name);
+        localStorage.setItem('Vervia_resume_id', doc.documentId);
+        localStorage.setItem('Vervia_resume_doc', JSON.stringify(doc));
+        localStorage.setItem('Vervia_resume_name', file.name);
       }
       setToastMessage('Resume parsed and extracted fields saved successfully.');
     } catch (err) {
@@ -371,10 +371,10 @@ export default function ResumeAnalysisPage() {
 
   const handleRemoveResume = () => {
     setResumeData(null);
-    localStorage.removeItem('prepnova_uploaded_resume');
-    localStorage.removeItem('prepnova_resume_id');
-    localStorage.removeItem('prepnova_resume_doc');
-    localStorage.removeItem('prepnova_resume_name');
+    localStorage.removeItem('Vervia_uploaded_resume');
+    localStorage.removeItem('Vervia_resume_id');
+    localStorage.removeItem('Vervia_resume_doc');
+    localStorage.removeItem('Vervia_resume_name');
   };
 
   const parsed = resumeData?.parsedData || {};

@@ -1,5 +1,5 @@
 /**
- * PrepNova Role & Resume/JD Section Recommendation Engine
+ * Vervia Role & Resume/JD Section Recommendation Engine
  * Analyzes target role, parsed resume skills, and JD requirements
  * to recommend relevant interview practice sections without restricting user choice.
  */

@@ -1,7 +1,7 @@
 const jwt = require("jsonwebtoken");
 
 const getJwtSecret = () => {
-  return process.env.JWT_SECRET || "prepnova_jwt_default_secret_key_development_only";
+  return process.env.JWT_SECRET || "Vervia_jwt_default_secret_key_development_only";
 };
 
 const getJwtExpiresIn = () => {

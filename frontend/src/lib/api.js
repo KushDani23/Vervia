@@ -1,8 +1,8 @@
 /**
- * Centralized API & Authentication Client for PrepNova Frontend
+ * Centralized API & Authentication Client for Vervia Frontend
  */
 
-const API_BASE_URL = import.meta.env.VITE_API_URL || window.PREPNOVA_API_BASE || "http://localhost:5000";
+const API_BASE_URL = import.meta.env.VITE_API_URL || window.Vervia_API_BASE || "http://localhost:5000";
 
 export const API_ENDPOINTS = {
   REGISTER: `${API_BASE_URL}/api/auth/register`,
@@ -41,7 +41,7 @@ export const API_ENDPOINTS = {
  * Retrieves the stored JWT token.
  */
 export function getStoredToken() {
-  return localStorage.getItem("prepNova_token");
+  return localStorage.getItem("Vervia_token");
 }
 
 /**
@@ -49,7 +49,7 @@ export function getStoredToken() {
  */
 export function getStoredUser() {
   try {
-    const raw = localStorage.getItem("prepNova_user");
+    const raw = localStorage.getItem("Vervia_user");
     return raw ? JSON.parse(raw) : null;
   } catch {
     return null;
@@ -61,10 +61,10 @@ export function getStoredUser() {
  */
 export function setAuthSession(token, user) {
   if (token) {
-    localStorage.setItem("prepNova_token", token);
+    localStorage.setItem("Vervia_token", token);
   }
   if (user) {
-    localStorage.setItem("prepNova_user", JSON.stringify(user));
+    localStorage.setItem("Vervia_user", JSON.stringify(user));
   }
 }
 
@@ -72,8 +72,8 @@ export function setAuthSession(token, user) {
  * Clears the stored authentication session.
  */
 export function clearAuthSession() {
-  localStorage.removeItem("prepNova_token");
-  localStorage.removeItem("prepNova_user");
+  localStorage.removeItem("Vervia_token");
+  localStorage.removeItem("Vervia_user");
 }
 
 /**

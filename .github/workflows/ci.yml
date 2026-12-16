@@ -1,4 +1,4 @@
-name: PrepNova CI/CD Pipeline
+name: Vervia CI/CD Pipeline
 
 on:
   push:

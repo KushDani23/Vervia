@@ -1,7 +1,7 @@
 process.env.NODE_ENV = "test";
 process.env.JWT_SECRET = "test_jwt_secret_key_1234567890";
 process.env.PASSWORD_RESET_SECRET = "test_password_reset_pepper_1234567890";
-process.env.MONGO_URI = "mongodb://127.0.0.1:27017/prepnova_forgot_test";
+process.env.MONGO_URI = "mongodb://127.0.0.1:27017/Vervia_forgot_test";
 
 const { describe, it, before, after, beforeEach } = require("node:test");
 const assert = require("node:assert");
@@ -106,7 +106,7 @@ describe("Production Forgot Password & OTP Password Reset Integration Tests", ()
       const sent = emailService.sentEmails[0];
       assert.ok(sent, "Email must be dispatched via emailService");
       assert.strictEqual(sent.to, "jaimin_reset@example.com");
-      assert.strictEqual(sent.subject, "Reset your PrepNova password");
+      assert.strictEqual(sent.subject, "Reset your Vervia password");
       assert.match(sent.text, /\b\d{6}\b/, "Email must contain 6-digit OTP");
 
       // Extract raw OTP from email to verify hashing
@@ -374,7 +374,7 @@ describe("Production Forgot Password & OTP Password Reset Integration Tests", ()
 
       // 4. Verify password-changed security email was sent
       const confirmationEmail = emailService.sentEmails.find(
-        (e) => e.subject === "Your PrepNova password was changed"
+        (e) => e.subject === "Your Vervia password was changed"
       );
       assert.ok(confirmationEmail, "Must send security confirmation email");
       assert.strictEqual(confirmationEmail.to, testEmail);

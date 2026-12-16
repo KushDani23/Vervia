@@ -134,10 +134,10 @@ export default function SettingsPage() {
             difficulty,
             duration
           },
-          interviewHistory: JSON.parse(localStorage.getItem('prepNova_history') || '[]'),
-          resumeData: JSON.parse(localStorage.getItem('prepNova_resume') || '{}'),
-          savedSkills: JSON.parse(localStorage.getItem('prepnova_saved_skills') || '[]'),
-          customInterviews: JSON.parse(localStorage.getItem('prepnova_custom_config') || '{}')
+          interviewHistory: JSON.parse(localStorage.getItem('Vervia_history') || '[]'),
+          resumeData: JSON.parse(localStorage.getItem('Vervia_resume') || '{}'),
+          savedSkills: JSON.parse(localStorage.getItem('Vervia_saved_skills') || '[]'),
+          customInterviews: JSON.parse(localStorage.getItem('Vervia_custom_config') || '{}')
         };
 
         const jsonString = `data:text/json;charset=utf-8,${encodeURIComponent(
@@ -147,7 +147,7 @@ export default function SettingsPage() {
         downloadAnchor.setAttribute('href', jsonString);
         downloadAnchor.setAttribute(
           'download',
-          `prepnova_user_data_${new Date().toISOString().slice(0, 10)}.json`
+          `Vervia_user_data_${new Date().toISOString().slice(0, 10)}.json`
         );
         document.body.appendChild(downloadAnchor);
         downloadAnchor.click();
@@ -458,7 +458,7 @@ export default function SettingsPage() {
                 Delete Account
               </h3>
               <p className="text-[13px] font-normal text-[#64748B] dark:text-[#94A3B8] leading-[1.4] mt-0.5">
-                Permanently delete your PrepNova account, interview history, ATS reports, and all saved data.
+                Permanently delete your Vervia account, interview history, ATS reports, and all saved data.
               </p>
             </div>
           </div>

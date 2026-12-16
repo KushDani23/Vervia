@@ -2,7 +2,7 @@ import React from 'react';
 import { motion } from 'framer-motion';
 import { Cpu, FileSearch, LineChart } from 'lucide-react';
 
-export default function WhyPrepNova() {
+export default function Vervia() {
   const features = [
     {
       title: 'RAG Question Generation',
@@ -30,7 +30,7 @@ export default function WhyPrepNova() {
   return (
     <div className="w-full">
       <div className="text-center mb-12">
-        <h2 className="text-3xl md:text-4xl font-extrabold text-heading mb-4 tracking-tight">Why PrepNova?</h2>
+        <h2 className="text-3xl md:text-4xl font-extrabold text-heading mb-4 tracking-tight">Why Vervia?</h2>
         <p className="text-lg text-body max-w-2xl mx-auto">
           The most advanced AI interview simulator designed to get you hired faster.
         </p>

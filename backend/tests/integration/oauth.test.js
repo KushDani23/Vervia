@@ -1,7 +1,7 @@
 process.env.NODE_ENV = "test";
 process.env.JWT_SECRET = "test_jwt_secret_key_1234567890";
 process.env.JWT_EXPIRES_IN = "1h";
-process.env.MONGO_URI = "mongodb://127.0.0.1:27017/prepnova_test";
+process.env.MONGO_URI = "mongodb://127.0.0.1:27017/Vervia_test";
 process.env.GOOGLE_CLIENT_ID = "test_google_client_id_123.apps.googleusercontent.com";
 process.env.GOOGLE_CLIENT_SECRET = "test_google_client_secret_abc";
 process.env.GOOGLE_REDIRECT_URI = "http://localhost:5000/api/auth/oauth/google/callback";
@@ -51,7 +51,7 @@ describe("OAuth & OpenID Connect Full Integration Tests", () => {
     if (mongoose.connection.readyState === 0) {
       await mongoose.connect(process.env.MONGO_URI);
     }
-    await User.deleteMany({ email: /oauth|google|local_user|candidate|domain\.com|prepnova\.io/i });
+    await User.deleteMany({ email: /oauth|google|local_user|candidate|domain\.com|Vervia\.io/i });
 
     googleProvider = getProvider("google");
 
@@ -67,7 +67,7 @@ describe("OAuth & OpenID Connect Full Integration Tests", () => {
 
   after(async () => {
     if (User.deleteMany) {
-      await User.deleteMany({ email: /oauth|google|local_user|candidate|domain\.com|prepnova\.io/i });
+      await User.deleteMany({ email: /oauth|google|local_user|candidate|domain\.com|Vervia\.io/i });
     }
     if (server) {
       await new Promise((resolve) => server.close(resolve));
@@ -153,7 +153,7 @@ describe("OAuth & OpenID Connect Full Integration Tests", () => {
     googleProvider.getUserIdentity = async () => ({
       provider: "google",
       providerUserId: "google_sub_99887766",
-      email: "new_google_candidate@prepnova.io",
+      email: "new_google_candidate@Vervia.io",
       emailVerified: true,
       name: "New Google Candidate",
       avatarUrl: "https://avatar.example.com/photo.png"
@@ -180,25 +180,25 @@ describe("OAuth & OpenID Connect Full Integration Tests", () => {
       assert.strictEqual(exchangeRes.status, 200);
       assert.strictEqual(exchangeRes.data.success, true);
       assert.ok(exchangeRes.data.token);
-      assert.strictEqual(exchangeRes.data.user.email, "new_google_candidate@prepnova.io");
+      assert.strictEqual(exchangeRes.data.user.email, "new_google_candidate@Vervia.io");
       assert.strictEqual(exchangeRes.data.user.role, "user");
 
       const appToken = exchangeRes.data.token;
 
       // Step 4: Verify MongoDB document was created with OAuth provider metadata
-      const userInDb = await User.findOne({ email: "new_google_candidate@prepnova.io" });
+      const userInDb = await User.findOne({ email: "new_google_candidate@Vervia.io" });
       assert.ok(userInDb);
       assert.strictEqual(userInDb.authProviders.length, 1);
       assert.strictEqual(userInDb.authProviders[0].provider, "google");
       assert.strictEqual(userInDb.authProviders[0].providerUserId, "google_sub_99887766");
 
-      // Step 5: Test accessing /api/auth/me with the issued PrepNova JWT
+      // Step 5: Test accessing /api/auth/me with the issued Vervia JWT
       const meRes = await request("/api/auth/me", {
         headers: { Authorization: `Bearer ${appToken}` }
       });
       assert.strictEqual(meRes.status, 200);
       assert.strictEqual(meRes.data.success, true);
-      assert.strictEqual(meRes.data.user.email, "new_google_candidate@prepnova.io");
+      assert.strictEqual(meRes.data.user.email, "new_google_candidate@Vervia.io");
 
       // Step 6: Verify handoff ticket replay is rejected (single-use)
       const replayRes = await request("/api/auth/oauth/exchange", {
@@ -228,7 +228,7 @@ describe("OAuth & OpenID Connect Full Integration Tests", () => {
     googleProvider.getUserIdentity = async () => ({
       provider: "google",
       providerUserId: "google_sub_99887766", // Same providerUserId from test 7
-      email: "new_google_candidate@prepnova.io",
+      email: "new_google_candidate@Vervia.io",
       emailVerified: true,
       name: "New Google Candidate"
     });
@@ -245,10 +245,10 @@ describe("OAuth & OpenID Connect Full Integration Tests", () => {
       });
 
       assert.strictEqual(exchangeRes.status, 200);
-      assert.strictEqual(exchangeRes.data.user.email, "new_google_candidate@prepnova.io");
+      assert.strictEqual(exchangeRes.data.user.email, "new_google_candidate@Vervia.io");
 
       // Verify total user count in DB is still 1
-      const count = await User.countDocuments({ email: "new_google_candidate@prepnova.io" });
+      const count = await User.countDocuments({ email: "new_google_candidate@Vervia.io" });
       assert.strictEqual(count, 1);
     } finally {
       googleProvider.exchangeCode = originalExchange;
@@ -357,7 +357,7 @@ describe("OAuth & OpenID Connect Full Integration Tests", () => {
     googleProvider.getUserIdentity = async () => ({
       provider: "google",
       providerUserId: "google_to_delete_sub_7788",
-      email: "google_to_delete@prepnova.io",
+      email: "google_to_delete@Vervia.io",
       emailVerified: true,
       name: "Google Delete Test"
     });
@@ -408,7 +408,7 @@ describe("OAuth & OpenID Connect Full Integration Tests", () => {
     googleProvider.getUserIdentity = async () => ({
       provider: "google",
       providerUserId: "google_to_delete_sub_7788",
-      email: "google_to_delete@prepnova.io",
+      email: "google_to_delete@Vervia.io",
       emailVerified: true,
       name: "Google Delete Test Re-created"
     });
@@ -423,10 +423,10 @@ describe("OAuth & OpenID Connect Full Integration Tests", () => {
         body: { ticket }
       });
       assert.strictEqual(exchangeRes.status, 200);
-      assert.strictEqual(exchangeRes.data.user.email, "google_to_delete@prepnova.io");
+      assert.strictEqual(exchangeRes.data.user.email, "google_to_delete@Vervia.io");
 
       // Verify new document exists in MongoDB
-      const newDoc = await User.findOne({ email: "google_to_delete@prepnova.io" });
+      const newDoc = await User.findOne({ email: "google_to_delete@Vervia.io" });
       assert.ok(newDoc);
       assert.strictEqual(newDoc.authProviders[0].providerUserId, "google_to_delete_sub_7788");
 
@@ -444,7 +444,7 @@ describe("OAuth & OpenID Connect Full Integration Tests", () => {
   it("13. should reject Google login when user account is deactivated (isActive = false)", async () => {
     // 1. Deactivate existing user
     await User.findOneAndUpdate(
-      { email: "google_to_delete@prepnova.io" },
+      { email: "google_to_delete@Vervia.io" },
       { isActive: false }
     );
 
@@ -458,7 +458,7 @@ describe("OAuth & OpenID Connect Full Integration Tests", () => {
     googleProvider.getUserIdentity = async () => ({
       provider: "google",
       providerUserId: "google_to_delete_sub_7788",
-      email: "google_to_delete@prepnova.io",
+      email: "google_to_delete@Vervia.io",
       emailVerified: true
     });
 

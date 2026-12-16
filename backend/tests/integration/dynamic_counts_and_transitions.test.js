@@ -1,7 +1,7 @@
 process.env.NODE_ENV = "test";
 process.env.JWT_SECRET = "test_jwt_secret_key_1234567890";
 process.env.JWT_EXPIRES_IN = "1h";
-process.env.MONGO_URI = "mongodb://127.0.0.1:27017/prepnova_test";
+process.env.MONGO_URI = "mongodb://127.0.0.1:27017/Vervia_test";
 
 const { describe, it, before, after } = require("node:test");
 const assert = require("node:assert");
@@ -73,13 +73,13 @@ describe("Dynamic Counts & Section Transitions Integration Tests", () => {
       });
     });
 
-    await User.deleteMany({ email: /@dynatest\.prepnova\.com$/i });
+    await User.deleteMany({ email: /@dynatest\.Vervia\.com$/i });
 
     const u = await request("/api/auth/register", {
       method: "POST",
       body: {
         name: "Dyna Test User",
-        email: "user@dynatest.prepnova.com",
+        email: "user@dynatest.Vervia.com",
         password: "StrongPassword123!"
       }
     });
@@ -175,7 +175,7 @@ describe("Dynamic Counts & Section Transitions Integration Tests", () => {
 
   after(async () => {
     if (mongoose.connection.readyState === 1) {
-      await User.deleteMany({ email: /@dynatest\.prepnova\.com$/i });
+      await User.deleteMany({ email: /@dynatest\.Vervia\.com$/i });
       await InterviewSession.deleteMany({ userId });
     }
     await new Promise((resolve) => server.close(resolve));

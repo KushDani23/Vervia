@@ -21,9 +21,9 @@ def get_chroma_client(persist_directory: str = "data/chroma") -> chromadb.Persis
 class ChromaStore:
     """
     Manages three dedicated vector collections in ChromaDB:
-    - prepnova_resumes: Candidate resume chunks and vectors
-    - prepnova_jds: Job description chunks and vectors
-    - prepnova_role_kb: Global curated role knowledge base
+    - Vervia_resumes: Candidate resume chunks and vectors
+    - Vervia_jds: Job description chunks and vectors
+    - Vervia_role_kb: Global curated role knowledge base
     
     Provides backward-compatible single collection routing (via self.collection alias)
     and zero-re-embedding idempotent rehydration.
@@ -39,22 +39,22 @@ class ChromaStore:
 
         # 1. Three Dedicated Logical Collections
         self.resume_collection = self.client.get_or_create_collection(
-            name="prepnova_resumes",
-            metadata={"description": "PrepNova candidate resume chunks and vectors"}
+            name="Vervia_resumes",
+            metadata={"description": "Vervia candidate resume chunks and vectors"}
         )
         self.jd_collection = self.client.get_or_create_collection(
-            name="prepnova_jds",
-            metadata={"description": "PrepNova job description chunks and vectors"}
+            name="Vervia_jds",
+            metadata={"description": "Vervia job description chunks and vectors"}
         )
         self.role_collection = self.client.get_or_create_collection(
-            name="prepnova_role_kb",
-            metadata={"description": "PrepNova global curated role knowledge base"}
+            name="Vervia_role_kb",
+            metadata={"description": "Vervia global curated role knowledge base"}
         )
 
         # Legacy / Backward-compatibility alias
         self.legacy_collection = self.client.get_or_create_collection(
             name=collection_name,
-            metadata={"description": "PrepNova searchable documents (legacy)"}
+            metadata={"description": "Vervia searchable documents (legacy)"}
         )
         self.collection = self.resume_collection
 
@@ -231,7 +231,7 @@ class ChromaStore:
     ):
         """
         Searches user-scoped collections using cosine similarity.
-        Routes to prepnova_jds, prepnova_resumes, or queries both if document_id is omitted.
+        Routes to Vervia_jds, Vervia_resumes, or queries both if document_id is omitted.
         """
         query_embedding = self.embedding_service.embed_query(query)
 
@@ -343,7 +343,7 @@ class ChromaStore:
         return self.resume_collection.count() + self.jd_collection.count()
 
     # =========================================================
-    # ROLE DOCUMENTS (prepnova_role_kb)
+    # ROLE DOCUMENTS (Vervia_role_kb)
     # =========================================================
 
     def add_role_documents(
@@ -351,7 +351,7 @@ class ChromaStore:
         documents: list[InterviewDocument],
         role: str,
     ):
-        """Store global role knowledge documents in prepnova_role_kb."""
+        """Store global role knowledge documents in Vervia_role_kb."""
         if not documents:
             return
 
@@ -414,7 +414,7 @@ class ChromaStore:
         role: str,
         top_k: int = 5,
     ):
-        """Search global knowledge belonging to the requested role in prepnova_role_kb."""
+        """Search global knowledge belonging to the requested role in Vervia_role_kb."""
         query_embedding = self.embedding_service.embed_query(query)
 
         target_roles = [role]
@@ -450,7 +450,7 @@ class ChromaStore:
         )
 
     def delete_role(self, role: str):
-        """Delete all knowledge belonging to one role from prepnova_role_kb."""
+        """Delete all knowledge belonging to one role from Vervia_role_kb."""
         self.role_collection.delete(
             where={
                 "$and": [
@@ -462,7 +462,7 @@ class ChromaStore:
         )
 
     def count_role(self, role: str) -> int:
-        """Count role documents in prepnova_role_kb."""
+        """Count role documents in Vervia_role_kb."""
         result = self.role_collection.get(
             where={
                 "$and": [

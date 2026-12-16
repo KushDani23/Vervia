@@ -1,7 +1,7 @@
 process.env.NODE_ENV = "test";
 process.env.JWT_SECRET = "test_jwt_secret_key_1234567890";
 process.env.JWT_EXPIRES_IN = "1h";
-process.env.MONGO_URI = "mongodb://127.0.0.1:27017/prepnova_test";
+process.env.MONGO_URI = "mongodb://127.0.0.1:27017/Vervia_test";
 
 const { describe, it, before, after } = require("node:test");
 const assert = require("node:assert");
@@ -78,7 +78,7 @@ describe("Interview Lifecycle & History Integration Tests", () => {
       });
     });
 
-    await User.deleteMany({ email: /@flowtest\.prepnova\.com$/i });
+    await User.deleteMany({ email: /@flowtest\.Vervia\.com$/i });
     await InterviewSession.deleteMany({});
 
     // Register test user 1
@@ -86,7 +86,7 @@ describe("Interview Lifecycle & History Integration Tests", () => {
       method: "POST",
       body: {
         name: "Flow User One",
-        email: "user1@flowtest.prepnova.com",
+        email: "user1@flowtest.Vervia.com",
         password: "StrongPassword123!"
       }
     });
@@ -98,7 +98,7 @@ describe("Interview Lifecycle & History Integration Tests", () => {
       method: "POST",
       body: {
         name: "Flow User Two",
-        email: "user2@flowtest.prepnova.com",
+        email: "user2@flowtest.Vervia.com",
         password: "StrongPassword123!"
       }
     });
@@ -223,7 +223,7 @@ describe("Interview Lifecycle & History Integration Tests", () => {
 
   after(async () => {
     if (mongoose.connection.readyState === 1) {
-      await User.deleteMany({ email: /@flowtest\.prepnova\.com$/i });
+      await User.deleteMany({ email: /@flowtest\.Vervia\.com$/i });
       await InterviewSession.deleteMany({});
     }
     await new Promise((resolve) => server.close(resolve));
@@ -414,7 +414,7 @@ describe("Interview Lifecycle & History Integration Tests", () => {
 
       assert.strictEqual(res.status, 200);
       assert.ok(res.headers["content-type"].includes("text/html"));
-      assert.ok(typeof res.data === "string" && res.data.includes("PrepNova Mock Interview Performance Report"));
+      assert.ok(typeof res.data === "string" && res.data.includes("Vervia Mock Interview Performance Report"));
     });
   });
 
@@ -427,7 +427,7 @@ describe("Interview Lifecycle & History Integration Tests", () => {
         body: {
           targetRole: "Senior Full Stack Engineer",
           experienceLevel: "Senior (5+ years)",
-          organization: "PrepNova Tech",
+          organization: "Vervia Tech",
           bio: "Specializing in distributed cloud systems and reactive interfaces."
         }
       });
@@ -435,7 +435,7 @@ describe("Interview Lifecycle & History Integration Tests", () => {
       assert.strictEqual(res.status, 200);
       assert.strictEqual(res.data.success, true);
       assert.strictEqual(res.data.user.targetRole, "Senior Full Stack Engineer");
-      assert.strictEqual(res.data.user.organization, "PrepNova Tech");
+      assert.strictEqual(res.data.user.organization, "Vervia Tech");
 
       // Verify GET /api/auth/me returns updated data
       const meRes = await request("/api/auth/me", {

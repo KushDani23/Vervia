@@ -18,15 +18,15 @@ export default function useInterviewConfig() {
       INTERVIEW_DEFAULTS.DIFFICULTY,
     totalQuestions:
       (typeof state?.questionCount === 'number' && state.questionCount) ||
-      Number(localStorage.getItem('prepnova_question_count')) ||
+      Number(localStorage.getItem('Vervia_question_count')) ||
       INTERVIEW_DEFAULTS.QUESTION_COUNT,
     questionCountMode:
       state?.questionCountMode ||
       state?.questionCount ||
-      localStorage.getItem('prepnova_question_count') ||
+      localStorage.getItem('Vervia_question_count') ||
       '6',
     firstQuestion: state?.firstQuestion || null,
-    resumeId: state?.resumeId || localStorage.getItem('prepnova_resume_id') || null,
-    jdId: state?.jdId || localStorage.getItem('prepnova_jd_id') || null,
+    resumeId: state?.resumeId || localStorage.getItem('Vervia_resume_id') || null,
+    jdId: state?.jdId || localStorage.getItem('Vervia_jd_id') || null,
   };
 }

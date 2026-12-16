@@ -10,14 +10,14 @@ export default function ContinueSession() {
 
   useEffect(() => {
     const fetchSession = async () => {
-      const sessionId = localStorage.getItem("prepnova_session_id");
+      const sessionId = localStorage.getItem("Vervia_session_id");
       if (!sessionId) {
         setIsLoading(false);
         return;
       }
 
       try {
-        const token = localStorage.getItem("prepNova_token");
+        const token = localStorage.getItem("Vervia_token");
         const res = await fetch(`http://localhost:5000/api/session/${sessionId}`, {
           headers: {
             ...(token && { Authorization: `Bearer ${token}` })
@@ -38,7 +38,7 @@ export default function ContinueSession() {
   }, []);
 
   const handleContinue = () => {
-    const sessionId = localStorage.getItem("prepnova_session_id");
+    const sessionId = localStorage.getItem("Vervia_session_id");
     if (!sessionId) {
       // Typically use a toast library here, relying on alert for simplicity if none exists
       alert("No active session found");

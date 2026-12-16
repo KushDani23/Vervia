@@ -92,14 +92,14 @@ export default function RoleJobPage() {
     }
 
     // Persist configuration
-    localStorage.setItem('prepnova_role', selectedRole.trim());
-    localStorage.setItem('prepnova_industry', industry);
-    localStorage.setItem('prepnova_experience', experienceLevel);
+    localStorage.setItem('Vervia_role', selectedRole.trim());
+    localStorage.setItem('Vervia_industry', industry);
+    localStorage.setItem('Vervia_experience', experienceLevel);
     if (jobDescription.trim()) {
-      localStorage.setItem('prepnova_jd_text', jobDescription.trim());
+      localStorage.setItem('Vervia_jd_text', jobDescription.trim());
     }
 
-    const activeResumeId = localStorage.getItem('prepnova_resume_id');
+    const activeResumeId = localStorage.getItem('Vervia_resume_id');
     navigate('/customize', {
       state: {
         role: selectedRole.trim(),

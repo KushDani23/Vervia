@@ -4,7 +4,7 @@ const crypto = require("crypto");
  * Returns the secret / pepper used for password reset hashing.
  */
 function getResetSecret() {
-  return process.env.PASSWORD_RESET_SECRET || process.env.JWT_SECRET || "prepnova_password_reset_default_secret_pepper";
+  return process.env.PASSWORD_RESET_SECRET || process.env.JWT_SECRET || "Vervia_password_reset_default_secret_pepper";
 }
 
 /**

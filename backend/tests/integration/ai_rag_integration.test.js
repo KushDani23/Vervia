@@ -1,7 +1,7 @@
 process.env.NODE_ENV = "test";
 process.env.JWT_SECRET = "test_jwt_secret_key_1234567890";
 process.env.JWT_EXPIRES_IN = "1h";
-process.env.MONGO_URI = "mongodb://127.0.0.1:27017/prepnova_rag_test";
+process.env.MONGO_URI = "mongodb://127.0.0.1:27017/Vervia_rag_test";
 
 const { describe, it, before, after, beforeEach } = require("node:test");
 const assert = require("node:assert");
@@ -158,7 +158,7 @@ describe("Express-to-FastAPI AI & RAG Integration Tests", () => {
             },
             education: [{ degree: "B.Tech Computer Science", institution: "Tech University" }],
             experience: [{ company: "Acme Corp", role: "Software Engineer", start_date: "2022", end_date: "2024" }],
-            projects: [{ name: "PrepNova", technologies: ["React", "FastAPI"] }],
+            projects: [{ name: "Vervia", technologies: ["React", "FastAPI"] }],
             certifications: ["AWS Certified Developer"]
           }
         };

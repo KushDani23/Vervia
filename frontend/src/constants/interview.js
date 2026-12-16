@@ -5,9 +5,9 @@
  */
 
 export const STORAGE_KEYS = Object.freeze({
-  ROLE: 'prepnova_role',
-  DIFFICULTY: 'prepnova_difficulty',
-  SESSION_ID: 'prepnova_session_id',
+  ROLE: 'Vervia_role',
+  DIFFICULTY: 'Vervia_difficulty',
+  SESSION_ID: 'Vervia_session_id',
 });
 
 export const INTERVIEW_DEFAULTS = Object.freeze({

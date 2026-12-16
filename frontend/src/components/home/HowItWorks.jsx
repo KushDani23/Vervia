@@ -48,7 +48,7 @@ export default function HowItWorks() {
             Workflow
           </div>
           <h2 className="text-3xl md:text-4xl font-[800] text-[#0F172A] tracking-tight mb-3">
-            How PrepNova Works
+            How Vervia Works
           </h2>
           <p className="text-base md:text-lg text-[#64748B] max-w-xl mx-auto">
             Complete your AI mock interview in four streamlined steps.

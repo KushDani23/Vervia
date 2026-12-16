@@ -1,8 +1,8 @@
-# PrepNova Question Generation Architecture & Pipeline
+# Vervia Question Generation Architecture & Pipeline
 
 ## 1. Overview & Architecture
 
-PrepNova features a deterministic, context-grounded, and adaptive question generation pipeline orchestrated through **LangGraph** within the Python FastAPI `AIService`. 
+Vervia features a deterministic, context-grounded, and adaptive question generation pipeline orchestrated through **LangGraph** within the Python FastAPI `AIService`. 
 
 The pipeline ensures that:
 1. **Source Policy is strictly enforced**: The user's chosen interview configuration (Resume, Role, Job Description, or combinations thereof) deterministically governs what documents can be retrieved. Unselected or old documents from past sessions cannot pollute context.
@@ -56,7 +56,7 @@ flowchart TD
 
 ## 3. Supported Context Modes & Source Policies
 
-PrepNova supports 7 context combinations:
+Vervia supports 7 context combinations:
 
 | Mode ID | Display Name | Permitted Sources | Excluded Sources | Required Inputs |
 | :--- | :--- | :--- | :--- | :--- |

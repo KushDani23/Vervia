@@ -248,7 +248,7 @@ async function readJson(response) {
 }
 
 async function request(path, payload, options = {}) {
-  const token = localStorage.getItem("prepNova_token");
+  const token = localStorage.getItem("Vervia_token");
   const headers = {
     "Content-Type": "application/json",
     ...(options.headers || {})
@@ -360,8 +360,8 @@ async function completeTurn(data) {
   answerInput.focus();
 
   // Synchronize progress with new MongoDB session backend
-  const reactSessionId = localStorage.getItem("prepnova_session_id");
-  const token = localStorage.getItem("prepNova_token");
+  const reactSessionId = localStorage.getItem("Vervia_session_id");
+  const token = localStorage.getItem("Vervia_token");
   
   if (reactSessionId && data.progress && data.progress.current) {
     try {

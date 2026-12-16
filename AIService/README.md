@@ -1,6 +1,6 @@
-# PrepNova AI Service
+# Vervia AI Service
 
-The **PrepNova AI Service** is a FastAPI-powered microservice responsible for ingesting, parsing, and extracting structured information from candidate resumes and job descriptions (JDs). It transforms unstructured documents (PDFs and plain text) into validated, schema-compliant JSON representations ready for downstream interview preparation, candidate matching, and RAG (Retrieval-Augmented Generation) pipelines.
+The **Vervia AI Service** is a FastAPI-powered microservice responsible for ingesting, parsing, and extracting structured information from candidate resumes and job descriptions (JDs). It transforms unstructured documents (PDFs and plain text) into validated, schema-compliant JSON representations ready for downstream interview preparation, candidate matching, and RAG (Retrieval-Augmented Generation) pipelines.
 
 ---
 
@@ -28,7 +28,7 @@ The **PrepNova AI Service** is a FastAPI-powered microservice responsible for in
 
 ## Overview
 
-In the PrepNova ecosystem, raw resumes and job descriptions come in varied formats (digital PDFs, scanned documents, or raw text pasted from job boards). This service acts as the dedicated ingestion and parsing layer:
+In the Vervia ecosystem, raw resumes and job descriptions come in varied formats (digital PDFs, scanned documents, or raw text pasted from job boards). This service acts as the dedicated ingestion and parsing layer:
 
 1. **Document Ingestion & Text Extraction**: Reads digital PDF text natively and automatically falls back to OCR for scanned or image-heavy pages.
 2. **Text Normalization**: Cleans whitespace, removes null bytes, and normalizes formatting.
